@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0b0f19" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Bisba Market Panal — User App</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { font-family: 'Outfit', sans-serif; box-sizing: border-box; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+body { background: #070a12; color: #f8fafc; margin: 0; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN GATE -->
+<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-slate-950 via-[#0c1222] to-slate-950">
+<div class="w-full max-w-sm bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-2xl">
+<div class="text-center mb-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold tracking-wider uppercase mb-2">
+Esports Live Scorecard
+</div>
+<h1 class="text-2xl font-extrabold text-white tracking-tight">Bisba Market Panal</h1>
+<p class="text-slate-400 text-xs mt-1">Authorized User Login Required</p>
+</div>
+
+<form id="loginForm" class="space-y-4">
+<div>
+<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">User Name</label>
+<input id="loginUser" type="text" autocomplete="username" placeholder="Enter Username" required
+class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-sm font-semibold" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+<input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter Password" required
+class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-sm font-semibold" />
+</div>
+<div id="loginErr" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2 text-center font-medium">
+Invalid User Name or Password!
+</div>
+<button type="submit"
+class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
+Login to Scorecard
+</button>
+</form>
+</div>
+</div>
+
+<!-- MAIN USER APP -->
+<div id="userApp" class="hidden min-h-screen pb-24">
+<!-- Top Header -->
+<header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+<div class="max-w-lg mx-auto flex items-center justify-between">
+<div>
+<h1 class="text-lg sm:text-xl font-extrabold text-amber-400 tracking-tight leading-none">
+Bisba Market Panal
+</h1>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span class="text-xs font-bold tracking-widest uppercase text-cyan-400">Esports</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button id="installBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold">
++ Install App
+</button>
+<button id="logoutBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold">
+Logout
+</button>
+</div>
+</div>
+</header>
+
+<main class="max-w-lg mx-auto px-3.5 pt-4 space-y-5">
+
+<!-- GROUP 1 SCORECARD -->
+<section id="group1Container" class="space-y-3"></section>
+
+<!-- NOTICE BOARD -->
+<section class="rounded-2xl bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/40 p-4 shadow-lg">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Notice Board</span>
+<h2 id="noticeTitle" class="text-base font-extrabold text-amber-300">Loading...</h2>
+</div>
+<p id="noticeBody" class="text-sm text-slate-200 leading-relaxed whitespace-pre-line">Please wait...</p>
+</section>
+
+<!-- GROUP 2 SCORECARD -->
+<section id="group2Container" class="space-y-3"></section>
+
+<!-- JINHONE TRICK PEHLE LI HAI -->
+<section class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 shadow-lg">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-extrabold uppercase tracking-wider text-cyan-400">
+Jinhone Trick Pehle Li Hai
+</h3>
+<span id="trickCount" class="text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">0</span>
+</div>
+<div id="trickList" class="flex flex-wrap gap-2">
+<span class="text-xs text-slate-500">Loading list...</span>
+</div>
+</section>
+
+</main>
+
+<!-- FLOATING CHAT BUTTON -->
+<button id="chatToggleBtn"
+class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 shadow-xl shadow-emerald-500/30 flex items-center justify-center transition transform active:scale-95">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+</svg>
+<span id="chatUnreadDot" class="hidden absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-rose-500 border-2 border-slate-950"></span>
+</button>
+
+<!-- FLOATING REAL-TIME CHAT BOX -->
+<div id="chatBox" class="hidden fixed bottom-22 right-4 left-4 sm:left-auto sm:w-88 z-50 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden flex flex-col" style="max-height: 70vh; bottom: 84px;">
+<div class="bg-slate-800 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+<div>
+<h4 class="text-sm font-bold text-white leading-none">Live Support Chat</h4>
+<p class="text-[11px] text-slate-400 mt-0.5">Direct message to Admin</p>
+</div>
+</div>
+<button id="chatCloseBtn" class="text-slate-400 hover:text-white p-1">✕</button>
+</div>
+
+<div id="chatMessages" class="p-3 space-y-2.5 overflow-y-auto flex-1 bg-slate-950/70 min-h-[220px] max-h-[340px]"></div>
+
+<form id="chatForm" class="p-2.5 bg-slate-900 border-t border-slate-800 flex gap-2">
+<input id="chatInput" type="text" placeholder="Message likhein..." required
+class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
+<button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+Send
+</button>
+</form>
+</div>
+</div>
+
+<!-- PWA MANIFEST + SERVICE WORKER -->
+<script>
+const manifestObj = {
+name: "Bisba Market Panal",
+short_name: "Bisba Market",
+start_url: ".",
+display: "standalone",
+background_color: "#070a12",
+theme_color: "#0b0f19",
+icons: [{
+src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230b0f19'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='84' fill='%23f59e0b'%3EBM%3C/text%3E%3C/svg%3E",
+sizes: "192x192",
+type: "image/svg+xml"
+}]
+};
+const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+const manifestLink = document.createElement('link');
+manifestLink.rel = 'manifest';
+manifestLink.href = URL.createObjectURL(manifestBlob);
+document.head.appendChild(manifestLink);
+
+if ('serviceWorker' in navigator) {
+const swCode = self.addEventListener('fetch', e =&gt; {});;
+const swBlob = new Blob([swCode], { type: 'application/javascript' });
+navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+}
+
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+e.preventDefault();
+deferredPrompt = e;
+installBtn.classList.remove('hidden');
+});
+installBtn.addEventListener('click', async () => {
+if (!deferredPrompt) return;
+deferredPrompt.prompt();
+await deferredPrompt.userChoice;
+deferredPrompt = null;
+installBtn.classList.add('hidden');
+});
+</script>
+
+<!-- FIREBASE REALTIME LOGIC -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, onValue, set, push, update } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCOwfjPNUPxiNDzgoSd3mpjkJCI_axZTe8",
+authDomain: "bidba-7c478.firebaseapp.com",
+databaseURL: "https://bidba-7c478-default-rtdb.firebaseio.com",
+projectId: "bidba-7c478",
+storageBucket: "bidba-7c478.firebasestorage.app",
+messagingSenderId: "376422946605",
+appId: "1:376422946605:web:a4fbb383d5f22b5430e5a4",
+measurementId: "G-BW2WYC986P"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// AUTH CHECK (AMIT / Nirja@123)
+const loginScreen = document.getElementById('loginScreen');
+const userApp = document.getElementById('userApp');
+const loginForm = document.getElementById('loginForm');
+const loginErr = document.getElementById('loginErr');
+
+function showApp() {
+loginScreen.classList.add('hidden');
+userApp.classList.remove('hidden');
+}
+
+if (localStorage.getItem('bisba_user_auth') === 'AMIT_OK') {
+showApp();
+}
+
+loginForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const u = document.getElementById('loginUser').value.trim();
+const p = document.getElementById('loginPass').value.trim();
+if (u === 'AMIT' && p === 'Nirja@123') {
+localStorage.setItem('bisba_user_auth', 'AMIT_OK');
+loginErr.classList.add('hidden');
+showApp();
+} else {
+loginErr.classList.remove('hidden');
+}
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+localStorage.removeItem('bisba_user_auth');
+userApp.classList.add('hidden');
+loginScreen.classList.remove('hidden');
+});
+
+// DEFAULT DATA INITIALIZER (IF DB IS EMPTY)
+const defaultData = {
+entries: {
+e1: { group: 1, order: 1, name: "Arjun bhai", open1: "3", open2: "7", close1: "1", close2: "8", isClosed: false, extraRow: "" },
+e2: { group: 1, order: 2, name: "Madhur Ji", open1: "2", open2: "5", close1: "4", close2: "9", isClosed: false, extraRow: "" },
+e3: { group: 1, order: 3, name: "Amar Jeet", open1: "0", open2: "6", close1: "3", close2: "7", isClosed: false, extraRow: "" },
+e4: { group: 1, order: 4, name: "Manoj Bhai", open1: "1", open2: "4", close1: "2", close2: "8", isClosed: false, extraRow: "" },
+e5: { group: 1, order: 5, name: "Kaamran", open1: "-", open2: "-", close1: "-", close2: "-", isClosed: true, extraRow: "" },
+e6: { group: 2, order: 1, name: "Gulafsha", open1: "5", open2: "9", close1: "0", close2: "4", isClosed: false, extraRow: "" },
+e7: { group: 2, order: 2, name: "Kulsum", open1: "2", open2: "8", close1: "1", close2: "6", isClosed: false, extraRow: "" },
+e8: { group: 2, order: 3, name: "Yasmeen", open1: "3", open2: "7", close1: "5", close2: "9", isClosed: false, extraRow: "" },
+e9: { group: 2, order: 4, name: "Anayza", open1: "4", open2: "6", close1: "2", close2: "8", isClosed: false, extraRow: "" }
+},
+notice: {
+title: "Important Market Update",
+text: "Sabhi players time se pehle apna scorecard check kar lein. Raat 12:00 baje naya chart update hoga."
+},
+trickTakers: ["Rahul Sharma", "Vikas Verma", "Sandeep Bhai"],
+settings: {
+autoMidnight: true,
+lastAutoDate: new Date().toISOString().slice(0, 10)
+}
+};
+
+const panelRef = ref(db, 'bisbaMarketPanel');
+
+// CHECK 12:00 AM AUTO 0-9 UPDATE
+function getTodayStr() {
+const now = new Date();
+return ${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function randDigit() {
+return String(Math.floor(Math.random() * 10));
+}
+
+function checkMidnightAuto(data) {
+if (!data || !data.settings || !data.settings.autoMidnight) return;
+const today = getTodayStr();
+if (data.settings.lastAutoDate !== today && data.entries) {
+const updates = {};
+Object.keys(data.entries).forEach((key) => {
+const item = data.entries[key];
+if (!item.isClosed) {
+updates[entries/${key}/open1] = randDigit(); updates[entries/ {key}/close1] = randDigit(); updates[entries/${key}/close2] = randDigit();
+}
+});
+updates['settings/lastAutoDate'] = today;
+update(panelRef, updates);
+}
+}
+
+setInterval(() => {
+if (window._latestBisbaData) checkMidnightAuto(window._latestBisbaData);
+}, 30000);
+
+// RENDER CARD
+function renderCard(item) {
+const bracketHtml = item.isClosed
+? <div class="mt-2 py-2 px-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-center"&gt; &lt;span class="text-sm font-extrabold uppercase tracking-widest text-rose-400"&gt;Closed&lt;/span&gt; &lt;/div>
+: <div class="mt-2 py-2 px-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between"&gt; &lt;div class="flex items-center gap-1.5"&gt; &lt;span class="text-[10px] font-bold uppercase text-emerald-400"&gt;Open&lt;/span&gt; &lt;span class="mono text-base font-extrabold text-amber-300"&gt;[${item.open1 || '-'} ,  {item.close1 || '-'} , ${item.close2 || '-'} ]&lt;/span&gt; &lt;/div&gt; &lt;/div>;
+
+const extraRowText = (item.extraRow && item.extraRow.trim() !== '')
+? <span class="text-xs font-semibold text-slate-200"&gt;${item.extraRow}</span>:<span class="text-[11px] text-slate-600"> </span>`;
+
+return &lt;div class="rounded-2xl bg-slate-900/95 border border-slate-800/90 p-3.5 shadow-md"&gt; &lt;div class="flex items-center justify-between"&gt; &lt;h3 class="text-base font-extrabold text-white tracking-wide"&gt;${item.name}</h3>
+<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-400">Esports</span>
+</div>
+${bracketHtml} &lt;!-- EXTRA BLANK ROW UNDER EVERY NAME --&gt; &lt;div class="mt-2 min-h-[28px] px-3 py-1 rounded-lg bg-slate-950/60 border border-dashed border-slate-800 flex items-center justify-center"&gt; ${extraRowText}
+</div>
+</div>
+`;
+}
+
+onValue(panelRef, (snapshot) => {
+if (!snapshot.exists()) {
+set(panelRef, defaultData);
+return;
+}
+const data = snapshot.val();
+window._latestBisbaData = data;
+checkMidnightAuto(data);
+
+const entriesArr = Object.values(data.entries || {});
+const g1 = entriesArr.filter(x => Number(x.group) === 1).sort((a, b) => a.order - b.order);
+const g2 = entriesArr.filter(x => Number(x.group) === 2).sort((a, b) => a.order - b.order);
+
+document.getElementById('group1Container').innerHTML = g1.map(renderCard).join('');
+document.getElementById('group2Container').innerHTML = g2.map(renderCard).join('');
+
+// Notice Board
+document.getElementById('noticeTitle').textContent = (data.notice && data.notice.title) || 'Notice';
+document.getElementById('noticeBody').textContent = (data.notice && data.notice.text) || '';
+
+// Trick Takers
+const tricks = Array.isArray(data.trickTakers)
+? data.trickTakers
+: Object.values(data.trickTakers || {});
+document.getElementById('trickCount').textContent = tricks.length;
+document.getElementById('trickList').innerHTML = tricks.length
+? tricks.map(n => <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200"&gt;★${n}</span>).join('') :<span class="text-xs text-slate-500">Abhi koi naam nahi hai.</span>`;
+});
+
+// FLOATING CHAT SYSTEM
+const chatToggleBtn = document.getElementById('chatToggleBtn');
+const chatBox = document.getElementById('chatBox');
+const chatCloseBtn = document.getElementById('chatCloseBtn');
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatUnreadDot = document.getElementById('chatUnreadDot');
+
+chatToggleBtn.addEventListener('click', () => {
+chatBox.classList.toggle('hidden');
+chatUnreadDot.classList.add('hidden');
+chatMessages.scrollTop = chatMessages.scrollHeight;
+});
+chatCloseBtn.addEventListener('click', () => chatBox.classList.add('hidden'));
+
+const chatRef = ref(db, 'bisbaMarketChat');
+onValue(chatRef, (snap) => {
+const msgs = snap.val();
+if (!msgs) {
+chatMessages.innerHTML = <p class="text-center text-xs text-slate-500 py-8"&gt;Admin se baat karne ke liye message bhejein...&lt;/p>;
+return;
+}
+const list = Object.values(msgs);
+chatMessages.innerHTML = list.map(m => {
+const isUser = m.sender === 'customer';
+return &lt;div class="flex flex-col ${isUser ? 'items-end' : 'items-start'}">
+<span class="text-[10px] text-slate-400 mb-0.5 px-1">${isUser ? 'You (AMIT)' : 'Admin'}&lt;/span&gt; &lt;div class="max-w-[82%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
+isUser
+? 'bg-emerald-500 text-slate-950 font-semibold rounded-br-sm'
+: 'bg-slate-800 text-slate-100 border border-slate-700 rounded-bl-sm'
+}">
+${m.text} &lt;/div&gt; &lt;/div&gt;;
+}).join('');
+chatMessages.scrollTop = chatMessages.scrollHeight;
+if (chatBox.classList.contains('hidden') && list[list.length - 1]?.sender === 'admin') {
+chatUnreadDot.classList.remove('hidden');
+}
+});
+
+chatForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const text = chatInput.value.trim();
+if (!text) return;
+push(chatRef, {
+sender: 'customer',
+text,
+timestamp: Date.now()
+});
+chatInput.value = '';
+});
+</script>
+</body>
+</html>
